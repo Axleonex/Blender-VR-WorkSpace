@@ -64,6 +64,7 @@ class Application:
         self.context = context
         self.interaction = Interaction()
         self.job = None
+        self.studio = None
         self.prepared = None
         self.parked = ParkedSlot()
         self.persistence = Persistence("initial")
@@ -380,7 +381,7 @@ class Application:
                         self.object_preview.update(self.preview)
 
     def start(self, context):
-        if (self.job or self.prepared is False or not self.object_refs or
+        if not self.studio and (self.job or self.prepared is False or not self.object_refs or
                 getattr(self.settings(),"mode",self.mode) != self.mode):
             raise ValueError("Resolve pending edits and prepare the selected workflow first")
         from .native_xr import NativeXR
@@ -572,6 +573,12 @@ class Application:
 
     def command(self, command, role=None, entry=None, edge="PRESS"):
         command = command.upper()
+        if self.studio:
+            if command == "EXIT":
+                self.close()
+            else:
+                self.status = "Use the Studio palette"
+            return
         if edge == "RELEASE" and command in workspace.AUTHOR:
             if self.job and self.job.owner == role and self.job.drag == command:
                 self.job.drag = ""
@@ -815,6 +822,8 @@ class Application:
         self.parked.discard()
 
     def invalidate(self, reason):
+        if self.studio and reason != "Viewer navigation changed origin":
+            self.studio.reset(reason,True)
         self.cancel()
         self.interaction.invalidate(reason)
         if self.gateway:
@@ -928,6 +937,12 @@ class Application:
                 self.last_serial = max((e.event_id[-1] for e in native.events),default=-1)
                 if hasattr(self.xr,"reset_input"):
                     self.xr.reset_input()
+            if self.studio:
+                if self.renderer.failure:
+                    self.close()
+                    self.status = "Studio overlay failed. Session closed"
+                    return False
+                return self.studio.tick(self,native)
             navigating = self._navigate_view(native)
             if self._refresh_pending and not self.interaction.snapshot.capture:
                 self.refresh()
@@ -1015,6 +1030,8 @@ class Application:
                 self.renderer.update(self.display,self.units)
         except Exception as exc:
             self.diagnostics.record("tick",perf_counter()-started,repr(exc))
+            if self.studio:
+                self.studio.reset(str(exc),True)
             self.status = str(exc)[:200]
             self.cancel()
         elapsed = perf_counter()-started
@@ -1041,6 +1058,7 @@ class Application:
         self.performer.update(role_poses,observations,native.timestamp_ns,current_identity=self._current_identity())
 
     def close(self):
+        self.studio = None
         self._closed = True
         self.navigation.reset()
         self.navigation_feedback = None

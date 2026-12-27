@@ -1,6 +1,43 @@
 # Blender VR WorkSpace user guide
 
-## v0.3.0 Alpha installation
+## Immersive Studio · 0.4.0-alpha.1
+
+**Experimental and hardware-unverified.** Core and Extended share the new Studio tools. The released 0.3.0 Alpha follows the older workflow below. Use one edition at a time. Keep the original release and your working files separate from trials.
+
+### First session
+
+1. Use Blender 5.2.2 LTS and a disposable scene. Start with the supplied lantern file or use **Add → Create Studio Lantern**. In the factory scene remove the default cube first so it does not obscure the lantern. You can also start empty and create a prop in Studio.
+2. In **3D View → Sidebar → Blender VR WorkSpace**, pick the controller profile. Set **Studio copies** to a writable local folder, required for untitled files. A named file defaults to its project directory. For local models, choose an optional **Local OBJ catalog**. Use a local filesystem supporting hard links for Save Copy. Finish pending edits in the older workflows.
+3. Start your PC VR runtime and press **Enter Studio VR**. Studio needs controller aim, trigger, stick or trackpad click and a separate Cancel button. The simple click-only profile is excluded. Release the controls. Pull and release the trigger on your drawing hand to confirm it. The selected hand and active tool appear above the controls. Native tracking validity remains unknown.
+4. Click either stick to open or close the radial menu. Aim at a button and pull the confirmed trigger. Release fully before the next action. A menu consumes the trigger. **Project → Move panel** follows the hand until the next pull. Pin here, Smaller and Larger adjust placement and scale. Click the stick to bring a panel back into view. Choose **Settings → Switch hand** to reconfirm.
+5. With menus closed, hold the trigger to draw or shape. Release to review. Choose **Apply** to write a native edit or **Cancel** to discard it. Use the profile's cancel control on either hand (Touch Y or B) to cancel a gesture or stop recording into review. Exit through **Project → Exit VR**. Desktop Escape also closes the session and drops uncommitted work. Stop if a control, pose or stereo marker behaves unexpectedly.
+
+### Lantern exercise
+
+Use **Drawing → Ink** and draw a short trail of sparks. The tip is 15 cm along the local aim axis in a meter-scale scene. Apply it. Choose **Sculpt → Clay**, use **Settings → Reverse** for a dent and sweep the shade while pointing at its surface. Apply, then use Undo and Redo in Project. Reconfirm the hand after an undo or reconnect. Preserve the handle shape.
+
+In **Animate → Timeline**, choose Frame 1. Go back to Animate, choose Key pose, rotate your hand while holding the trigger, release and Apply. Repeat at Frame 25 from the evaluated pose. Use **Scrub** and move horizontally, or set start and end and choose Play. Pull the trigger to pause. Save a copy. Exit and reopen the exact saved file to edit the points, geometry and individual keys. Keep both runs of the physical checklist separate.
+
+### What the palette supports
+
+| Page | Controls and limits |
+|---|---|
+| Drawing | Repeated native Grease Pencil strokes held from frame 1 on Studio layers. Cycle Marker, Pencil, Ribbon and Wash presets, width, opacity and six colors. Cycle layers, hide or lock them. Erase a whole stroke or split a stroke at erased points. Use untransformed Studio ink. The eraser rebuilds Studio strokes and preserves point radius, opacity and material. Avoid externally customized drawings. Limits are 512 samples per stroke and 8,192 points per layer. |
+| Sculpt | Clay, Clay Strips, Smooth, Grab, Crease and Mask are local mesh calculations with a wire preview. Adjust strength, direction, radius and falloff. Mirror across local X. Invert or clear the point mask. Each dab admits 2,048 nearby vertices and a stroke admits 4,096 distinct vertices. The brush can behave differently from Blender Sculpt Mode. |
+| Settings | Pressure uses trigger travel only after observing several distinct values and sufficient range. Binary input uses constant strength. This control does not measure pen pressure. |
+| Model | Choose Vertex, Edge or Face, then aim and pull to pick. Multi toggles additional picks. Select an operation and trigger its preview. Geometry sets axis, snap, inset or extrusion amount, bevel segments and slide. Use a single face for extrude or inset, up to 32 edges for bevel and one edge on a quad strip for loop cut. Re-pick after applying. Use local meshes up to 10,000 vertices in Object Mode, without parents, shape keys, modifiers, constraints or drivers. Review results on scratch geometry. |
+| Animate | Key poses on the current frame, step by signed increments, move or delete keys, change stepped, linear or Bézier interpolation, and see nearby object poses as ghost bounds. Use an unanimated object or an owned single-slot Studio action. Next bone cycles unconstrained, unconnected pose bones of the chosen armature in Object Mode. Record follows controller motion. For cameras the aim pose drives the camera. Hold through the take, release, Audition, then Apply or Cancel. A replacement archives the prior action on a muted NLA track. The new action stores raw local samples and an interruption marker for a retained partial take. The limit is 1,800 samples. The existing calibrated puppetry and six-role workflows remain separate. |
+| Surface | Assign a Studio material to a mesh or selected faces. Adjust color, metallic and roughness. Choose Noise, Vertex color or a painted image for the Principled base color. Disconnect, reconnect the image or remove its node. This is a limited shader editor. Paint uses packed 256 × 256 images on nondegenerate 0–1 UVs of the active material. Use Material Preview on desktop to inspect shading if the headset view does not show textures. |
+| Objects | Ray-select or cycle visible props, create a cube, sphere or camera, move, duplicate, rename or delete a standalone local prop. The creation limit is 32 scene objects. Catalog cycles folders and up to 64 local geometry-only OBJ files per folder. Use Preview OBJ for a wire preview or Place asset to position it. Only positive face indices, at most 1 MiB per file, and no dependent materials, scripts or links are admitted. Imported geometry becomes independent editable mesh data. |
+| Project | Name uses a paged on-screen keyboard. Select a project folder or its Copies subfolder. **Save copy** preserves the active path. **Save** and **Save as** both create a new version in its own directory and switch the active path. Set Name first for Save as. Prior versions stay intact. **Versions** selects a recovery file under the current name and folder. After exit, the sidebar shows the recovery path. Use Blender Open to load it. Opening a file ends the XR session. |
+
+### Recovery and boundaries
+
+A missing hand, changed origin or invalid sample ends the affected gesture. Return to neutral and confirm the hand again. A sufficiently long recording interrupted by a reported hand loss or sample gap can be reviewed as a partial take. Session teardown discards previews. Unknown physical tracking loss may remain invisible to the API. Use Cancel or Stop if tracking jumps. No frame rate, timing, headset or comfort claim has passed.
+
+A save can block Blender while the file is written. Wait for the exact filename. A failed confirmation can leave a file on disk. Keep the prior good copy, check the destination after exit and retry to a new version. Keep external dependencies accessible. The copy command does not pack arbitrary outside assets. Changes to a mesh create a private datablock. Undo restores the previous link. Previous authored versions and Undo can increase memory use. Keep scenes small.
+
+## v0.3.0 Alpha installation and original workflows
 
 The native extension is implemented for software verification and subsequent headset acceptance. No runtime/device row has passed physical qualification.
 

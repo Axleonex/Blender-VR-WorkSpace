@@ -136,6 +136,7 @@ class NativeXR:
         self.generation = 0
         self._indices = {"LEFT":0,"RIGHT":0}
         self._palette = tuple(range(len(MENU_ENTRIES)))
+        self.studio_buttons = {}
         self._trigger_down = {}
         self._normalizer = EdgeNormalizer()
         self._normalizer.reset(self.session,self.generation,self.profile)
@@ -465,7 +466,8 @@ class NativeXR:
                 (nav.right_y if self.navigation_primary=="RIGHT" else nav.left_y)>.6)
             states = []
             for role,path in HAND_PATHS:
-                pressed = self._value(state,"confirm",path)>0.5
+                self.studio_buttons[role] = self._value(state,"confirm",path)
+                pressed = self.studio_buttons[role]>0.5
                 if not self._trigger_down.get(role,False):
                     self._navigate(role,axes[role] if simple or menus[role] else 0)
                 self._trigger_down[role] = pressed

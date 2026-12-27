@@ -1,12 +1,16 @@
 # Blender VR WorkSpace
 
-**v0.3.0 Alpha · Blender 5.2+ · GPL-3.0-or-later**
+**Studio preview 0.4.0-alpha.1 · Blender 5.2+ · GPL-3.0-or-later**
+
+The local Studio preview adds a controller palette for Grease Pencil, mesh brushes, modeling, keys, camera and bone takes, materials, OBJ placement and versioned project saves. Start with **Create Studio Lantern → Enter Studio VR** in the 3D View sidebar. See [Studio instructions and limits](docs/USER-GUIDE.md). The published 0.3.0 Alpha is the baseline for the original workflows below.
 
 Stage a scene, draw a cue, block out movement and record a camera or puppet take in Blender. Blender VR WorkSpace uses Blender's OpenXR session. You prepare objects on the desktop, work with them in VR and review takes before applying them to the scene.
 
 **Test on a scratch scene.** Desktop checks passed on Windows x64 with Blender 5.2.2 LTS. Headset controls, stereo feedback, comfort and live tracker accuracy still need physical testing.
 
 ## Install one edition
+
+For the experimental build choose `Blender-VR-WorkSpace-Core-0.4.0-alpha.1.zip` or `Blender-VR-WorkSpace-Extended-0.4.0-alpha.1.zip` from the local build output. Both include Studio. Only Extended includes the optional integrations. Neither edition has completed headset testing.
 
 In the **v0.3.0 Alpha** GitHub release, choose one of the two extension ZIPs. Leave it zipped. Use **Blender Preferences → Install from Disk** and select the file. GitHub's automatic source archives do not install as extensions.
 
@@ -48,8 +52,8 @@ From a clean checkout, use Python 3.11+ with a writable project directory. The f
 ```powershell
 # [PowerShell]
 python -B scripts/verify_contracts.py
-python -B scripts/package_addon.py --edition Core --output dist/Blender-VR-WorkSpace-Core-v0.3.0.zip
-python -B scripts/package_addon.py --edition Extended --output dist/Blender-VR-WorkSpace-Extended-v0.3.0.zip
+python -B scripts/package_addon.py --edition Core --output dist/Blender-VR-WorkSpace-Core-0.4.0-alpha.1.zip
+python -B scripts/package_addon.py --edition Extended --output dist/Blender-VR-WorkSpace-Extended-0.4.0-alpha.1.zip
 ```
 
 Blender checks use the scripts in `scripts/`. Run only in an isolated factory profile. The foreground scripts save scratch files and exit Blender automatically.

@@ -4,6 +4,7 @@ from bpy.props import BoolProperty, EnumProperty, FloatProperty, PointerProperty
 from bpy.app.handlers import persistent
 from . import app, workspace
 from .geometry_gateway import BVR_OT_author
+from .studio import BVR_OT_studio_commit, Studio
 from .coordinates import Pose, compose, transform_point
 import math
 from time import monotonic_ns
@@ -44,6 +45,8 @@ def _desktop_preview():
         gpu.state.depth_test_set(old)
 
 class BVR_Settings(bpy.types.PropertyGroup):
+    studio_folder: StringProperty(name="Studio copies",subtype='DIR_PATH',options={'SKIP_SAVE'})
+    studio_assets: StringProperty(name="Local OBJ catalog",subtype='DIR_PATH',options={'SKIP_SAVE'})
     mode: EnumProperty(name="Workflow",items=(("STAGE","Staging","Place, Aim and Free Grab"),
         ("CAMERA","Camera Recording","Controller camera transform takes"),
         ("PUPPET","Puppetry","Object or reference rig performance"),
@@ -83,7 +86,28 @@ class BVR_OT_prepare(bpy.types.Operator):
             self.report({"ERROR"},str(exc))
             return {"CANCELLED"}
 
+class BVR_OT_lantern(bpy.types.Operator):
+    bl_idname = "bvr.lantern"
+    bl_label = "Create Studio Lantern"
+    bl_description = "Add a UV mapped lantern at the cursor for the immersive trial"
+    bl_options = {"REGISTER","UNDO"}
+
+    @classmethod
+    def poll(cls,context):
+        return context.mode=="OBJECT" and not (app.get() and app.get().xr)
+
+    def execute(self,context):
+        from .studio_scene import lantern
+        lantern(context)
+        return {"FINISHED"}
+
+
+def _add_studio(self,context):
+    self.layout.operator("bvr.lantern",icon="MESH_CYLINDER")
+
+
 class BVR_OT_start(bpy.types.Operator):
+    studio: BoolProperty(default=False,options={"SKIP_SAVE"})
     bl_idname = "bvr.start"
     bl_label = "Enter VR"
     _timer = None
@@ -98,6 +122,17 @@ class BVR_OT_start(bpy.types.Operator):
             from . import _optional
             if _optional:
                 _optional.check_xr_owner(context)
+            if getattr(self,"studio",False):
+                previous=app.get()
+                if previous and (previous.xr or workspace.busy_reason(previous) or previous.parked.preview):
+                    raise ValueError("Resolve outstanding work before entering Studio")
+                if context.scene.bvr_workspatial.profile.endswith("simple_controller"):
+                    raise ValueError("Studio requires aim, stick click and independent Cancel")
+                session=Studio(context)
+                app.shutdown()
+                instance=app.get(context)
+                instance.studio=session
+                instance.units=1.0/context.scene.unit_settings.scale_length
             app.get(context).start(context)
             self._wm = context.window_manager
             self._timer = self._wm.event_timer_add(0.02,window=context.window)
@@ -233,7 +268,20 @@ class BVR_PT_main(bpy.types.Panel):
         settings = context.scene.bvr_workspatial
         instance = app.get()
         from . import EDITION, integration_error
-        layout.label(text=f"{EDITION} 0.3.0  /  Trial pending",icon="INFO")
+        layout.label(text=f"{EDITION} 0.4.0  /  Studio preview",icon="INFO")
+        if instance and instance.studio:
+            layout.label(text=instance.status)
+            layout.operator("bvr.command",text="Exit Studio").command="EXIT"
+            return
+        studio=layout.box()
+        studio.enabled=not (instance and (instance.xr or workspace.busy_reason(instance)))
+        studio.label(text="Immersive Studio / Experimental")
+        studio.operator("bvr.lantern",icon="MESH_CYLINDER")
+        studio.prop(settings,"studio_folder")
+        studio.prop(settings,"studio_assets")
+        if context.window_manager.bvr_studio_recovery:
+            studio.prop(context.window_manager,"bvr_studio_recovery",text="Recovery copy")
+        studio.operator("bvr.start",text="Enter Studio VR",icon="PLAY").studio=True
         if integration_error:
             layout.label(text="Core only - " + integration_error, icon="ERROR")
         mode = settings.mode
@@ -411,6 +459,7 @@ class SpatialRenderer:
         self.batches=()
         self.shader=None
         self.failure=None
+        self.overlay=None
     def start(self):
         import gpu
         self.shader=gpu.shader.from_builtin("UNIFORM_COLOR")
@@ -484,6 +533,13 @@ class SpatialRenderer:
             for batch,color in self.batches:
                 self.shader.uniform_float("color",color)
                 batch.draw(self.shader)
+            if self.overlay:
+                matrix,overlay=self.overlay
+                with gpu.matrix.push_pop():
+                    gpu.matrix.multiply_matrix(matrix)
+                    for batch,color in overlay:
+                        self.shader.uniform_float("color",color)
+                        batch.draw(self.shader)
         except Exception as exc:
             self.failure=repr(exc)[:160]
         finally:
@@ -493,6 +549,7 @@ class SpatialRenderer:
         if self.handler is not None:
             bpy.types.SpaceView3D.draw_handler_remove(self.handler,"XR")
             self.handler=None
+        self.overlay=None
         self.batches=()
         self.shader=None
 
@@ -505,6 +562,9 @@ def _load_pre(_):
 def _undo_redo(_):
     instance=app.get()
     if instance:
+        if instance.studio:
+            instance.studio.after_undo(bpy.context)
+            return
         instance.invalidate("Undo/redo changed source")
         instance._refresh_pending=True
 @persistent
@@ -563,7 +623,7 @@ def _save_fail(_):
         instance.persistence.finish_save(_SAVE_TICKET,False,True)
     _SAVE_TICKET=None
 
-_CLASSES=(BVR_Settings,BVR_OT_author,BVR_OT_prepare,BVR_OT_start,BVR_OT_command,BVR_OT_fixture,BVR_OT_save,BVR_PT_main)
+_CLASSES=(BVR_Settings,BVR_OT_studio_commit,BVR_OT_lantern,BVR_OT_author,BVR_OT_prepare,BVR_OT_start,BVR_OT_command,BVR_OT_fixture,BVR_OT_save,BVR_PT_main)
 _HANDLERS=((bpy.app.handlers.load_pre,_load_pre),(bpy.app.handlers.undo_post,_undo_redo),
            (bpy.app.handlers.redo_post,_undo_redo),(bpy.app.handlers.depsgraph_update_post,_depsgraph_update),(bpy.app.handlers.save_pre,_save_pre),
            (bpy.app.handlers.save_post,_save_post),(bpy.app.handlers.save_post_fail,_save_fail))
@@ -575,6 +635,8 @@ def register():
             bpy.utils.register_class(cls)
             completed.append(cls)
         bpy.types.Scene.bvr_workspatial=PointerProperty(type=BVR_Settings)
+        bpy.types.VIEW3D_MT_add.append(_add_studio)
+        bpy.types.WindowManager.bvr_studio_recovery=StringProperty(subtype="FILE_PATH",options={"SKIP_SAVE"})
         for collection,callback in _HANDLERS:
             if callback not in collection:
                 collection.append(callback)
@@ -586,6 +648,9 @@ def register():
                 collection.remove(callback)
         if hasattr(bpy.types.Scene,"bvr_workspatial"):
             del bpy.types.Scene.bvr_workspatial
+        if hasattr(bpy.types.WindowManager,"bvr_studio_recovery"):
+            del bpy.types.WindowManager.bvr_studio_recovery
+        bpy.types.VIEW3D_MT_add.remove(_add_studio)
         for cls in reversed(completed):
             bpy.utils.unregister_class(cls)
         raise
@@ -602,6 +667,9 @@ def unregister():
             collection.remove(callback)
     if hasattr(bpy.types.Scene,"bvr_workspatial"):
         del bpy.types.Scene.bvr_workspatial
+    if hasattr(bpy.types.WindowManager,"bvr_studio_recovery"):
+        del bpy.types.WindowManager.bvr_studio_recovery
+    bpy.types.VIEW3D_MT_add.remove(_add_studio)
     for cls in reversed(_CLASSES):
         if getattr(cls,"is_registered",False):
             bpy.utils.unregister_class(cls)
