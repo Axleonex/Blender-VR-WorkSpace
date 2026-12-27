@@ -91,7 +91,7 @@ def edition_sources(root, files, edition):
             if name == "__init__.py":
                 data = data.replace(b'EDITION = "Extended"', b'EDITION = "Core"')
             elif name == "blender_manifest.toml":
-                data = data.replace(b'WorkSpatial Extended', b'WorkSpatial Core').replace(
+                data = data.replace(b'Blender VR WorkSpace Extended', b'Blender VR WorkSpace Core').replace(
                     b'Import motion files and save', b'Save')
         entries[name] = data
     if "workspace.py" in entries:
@@ -118,7 +118,7 @@ def build(root, output, contracts_only=False, qualified=False, staging=False, ed
         entries = [(PACKAGE + "/" + name, payload) for name, payload in sources.items()
                    if name.endswith(".py")]
         entries.append(("README.txt", (
-            "BVR WorkSpatial provisional contract source bundle.\\n"
+            "Blender VR WorkSpace provisional contract source bundle.\\n"
             "NOT an installable Blender addon or a qualified VR release.\\n"
             "Native XR, transactions, rig preview and hardware gates remain pending.\\n"
             "Source fingerprint: " + source_hash + "\\n").replace("\\n", "\n").encode()))

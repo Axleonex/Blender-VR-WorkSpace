@@ -63,7 +63,7 @@ def register():
 
     class BVR_Integrations(bpy.types.PropertyGroup):
         core_only: BoolProperty(name="Core only", default=True, options={"SKIP_SAVE"},
-            description="Pause all integrations and retain native WorkSpatial tools")
+            description="Pause all integrations and retain native Blender VR WorkSpace tools")
         last_output: StringProperty(options={"SKIP_SAVE"})
 
     for spec in ADAPTERS:
@@ -72,7 +72,7 @@ def register():
 
     class BVR_OT_integrate(bpy.types.Operator):
         bl_idname = "bvr.integrate"
-        bl_label = "Run WorkSpatial Integration"
+        bl_label = "Run Blender VR WorkSpace Integration"
         bl_options = {"REGISTER","UNDO"}
         tool: EnumProperty(items=[(s.key,s.name,s.description) for s in ADAPTERS],
                            options={"HIDDEN","SKIP_SAVE"})
@@ -124,7 +124,7 @@ def register():
 
     class BVR_MT_integrations(bpy.types.Menu):
         bl_idname = "BVR_MT_integrations"
-        bl_label = "WorkSpatial Integrations"
+        bl_label = "Blender VR WorkSpace Integrations"
         def draw(self,context):
             layout = self.layout
             layout.operator_context = "INVOKE_DEFAULT"
@@ -132,12 +132,12 @@ def register():
                 row = layout.row()
                 row.enabled = not availability(context,spec)
                 row.operator("bvr.integrate",text=spec.name).tool = spec.key
-            layout.label(text="Setup in Sidebar > BVR WorkSpatial")
+            layout.label(text="Setup in Sidebar > Blender VR WorkSpace")
 
     class BVR_PT_integrations(bpy.types.Panel):
         bl_idname = "BVR_PT_integrations"
         bl_label = "Integration Manager"
-        bl_category = "BVR WorkSpatial"
+        bl_category = "Blender VR WorkSpace"
         bl_space_type = "VIEW_3D"
         bl_region_type = "UI"
         def draw(self,context):

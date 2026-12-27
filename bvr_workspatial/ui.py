@@ -223,11 +223,11 @@ class BVR_OT_save(bpy.types.Operator):
         return bpy.ops.wm.save_as_mainfile("INVOKE_DEFAULT")
 
 class BVR_PT_main(bpy.types.Panel):
-    bl_label = "BVR WorkSpatial"
+    bl_label = "Blender VR WorkSpace"
     bl_idname = "BVR_PT_main"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "BVR WorkSpatial"
+    bl_category = "Blender VR WorkSpace"
     def draw(self,context):
         layout = self.layout
         settings = context.scene.bvr_workspatial

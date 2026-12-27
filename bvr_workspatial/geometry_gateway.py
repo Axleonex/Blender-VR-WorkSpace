@@ -132,7 +132,7 @@ def _cue(context, job, fail):
 
 class BVR_OT_author(bpy.types.Operator):
     bl_idname = "bvr.author"
-    bl_label = "Apply WorkSpatial Edit"
+    bl_label = "Apply Blender VR WorkSpace Edit"
     bl_options = {"UNDO"}
     ticket: bpy.props.StringProperty(options={"HIDDEN","SKIP_SAVE"})
 

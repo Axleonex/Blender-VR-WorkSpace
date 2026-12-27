@@ -213,7 +213,7 @@ class BVRPROBE_OT_stop(bpy.types.Operator):
 
 
 class BVRPROBE_PT_panel(bpy.types.Panel):
-    bl_label = "BVR WorkSpatial Capability Probe"
+    bl_label = "Blender VR WorkSpace Capability Probe"
     bl_idname = "BVRPROBE_PT_panel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"

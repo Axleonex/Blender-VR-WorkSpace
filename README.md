@@ -1,8 +1,8 @@
-# BVR WorkSpatial
+# Blender VR WorkSpace
 
 **v0.3.0 Alpha · Blender 5.2+ · GPL-3.0-or-later**
 
-Stage a scene, draw a cue, block out movement and record a camera or puppet take in Blender. WorkSpatial uses Blender's OpenXR session. You prepare objects on the desktop, work with them in VR and review takes before applying them to the scene.
+Stage a scene, draw a cue, block out movement and record a camera or puppet take in Blender. Blender VR WorkSpace uses Blender's OpenXR session. You prepare objects on the desktop, work with them in VR and review takes before applying them to the scene.
 
 **Test on a scratch scene.** Desktop checks passed on Windows x64 with Blender 5.2.2 LTS. Headset controls, stereo feedback, comfort and live tracker accuracy still need physical testing.
 
@@ -12,14 +12,14 @@ In the **v0.3.0 Alpha** GitHub release, choose one of the two extension ZIPs. Le
 
 | Choose | Download | Includes |
 |---|---|---|
-| Core | `BVR-WorkSpatial-Core-v0.3.0.zip` | All native workflows, with no integration modules |
-| Extended | `BVR-WorkSpatial-Extended-v0.3.0.zip` | Core plus five optional desktop tools |
+| Core | `Blender-VR-WorkSpace-Core-v0.3.0.zip` | All native workflows, with no integration modules |
+| Extended | `Blender-VR-WorkSpace-Extended-v0.3.0.zip` | Core plus five optional desktop tools |
 
 Both editions register as `bvr_workspatial`. Save your work, remove the previous edition and restart Blender before switching.
 
 ## Try a shot
 
-1. In a new file, open **3D View → Sidebar → BVR WorkSpatial**.
+1. In a new file, open **3D View → Sidebar → Blender VR WorkSpace**.
 2. Choose **Shape & Dress → Stage and shape → Create Shot Fixture**.
 3. Click **Prepare Selected Working Set**. Preview an extrusion on a cube and cancel it. Try again, apply it and check Undo.
 4. Follow the [walkthrough](docs/USER-GUIDE.md) to prepare the other workflows or start a headset trial.
@@ -36,7 +36,7 @@ See [compatibility and limitations](docs/COMPATIBILITY.md) and the [headset chec
 
 ## License
 
-WorkSpatial is distributed under the [GNU GPL](LICENSE), version 3 or later. Extended contains selected functions from LoopTools and Simplify Curves+. Its ZIP includes the source, notices and pinned file identities.
+Blender VR WorkSpace is distributed under the [GNU GPL](LICENSE), version 3 or later. Extended contains selected functions from LoopTools and Simplify Curves+. Its ZIP includes the source, notices and pinned file identities.
 
 <!-- repository-only -->
 ## Release and development
@@ -48,8 +48,8 @@ From a clean checkout, use Python 3.11+ with a writable project directory. The f
 ```powershell
 # [PowerShell]
 python -B scripts/verify_contracts.py
-python -B scripts/package_addon.py --edition Core --output dist/BVR-WorkSpatial-Core-v0.3.0.zip
-python -B scripts/package_addon.py --edition Extended --output dist/BVR-WorkSpatial-Extended-v0.3.0.zip
+python -B scripts/package_addon.py --edition Core --output dist/Blender-VR-WorkSpace-Core-v0.3.0.zip
+python -B scripts/package_addon.py --edition Extended --output dist/Blender-VR-WorkSpace-Extended-v0.3.0.zip
 ```
 
 Blender checks use the scripts in `scripts/`. Run only in an isolated factory profile. The foreground scripts save scratch files and exit Blender automatically.

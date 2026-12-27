@@ -1,18 +1,18 @@
-# BVR WorkSpatial user guide
+# Blender VR WorkSpace user guide
 
 ## v0.3.0 Alpha installation
 
 The native extension is implemented for software verification and subsequent headset acceptance. No runtime/device row has passed physical qualification.
 
-In Blender 5.2+, use Preferences → Add-ons → Install from Disk, choose the numbered candidate ZIP, select User Default as the repository and enable BVR WorkSpatial. In a factory-startup scratch scene, open the 3D View sidebar → BVR WorkSpatial. Avoid using valuable scenes for acceptance trials.
+In Blender 5.2+, use Preferences → Add-ons → Install from Disk, choose the numbered candidate ZIP, select User Default as the repository and enable Blender VR WorkSpace. In a factory-startup scratch scene, open the 3D View sidebar → Blender VR WorkSpace. Avoid using valuable scenes for acceptance trials.
 
 The Blender 5.2.2 desktop build has passed native source transactions, animation publication, Undo, registration/teardown and save/reopen checks. Body tracking is conditional on Blender 5.3+ and exposed tracker roles.
 
 ## Choose an edition in 0.3.0
 
-Install **one** of `BVR-WorkSpatial-Core-v0.3.0.zip` or `BVR-WorkSpatial-Extended-v0.3.0.zip`. Both register as `bvr_workspatial`. To change editions, save your work, exit VR, remove the prior extension, restart Blender and install the other ZIP. Verify the edition label in the sidebar. The created objects use ordinary Blender data.
+Install **one** of `Blender-VR-WorkSpace-Core-v0.3.0.zip` or `Blender-VR-WorkSpace-Extended-v0.3.0.zip`. Both register as `bvr_workspatial`. To change editions, save your work, exit VR, remove the prior extension, restart Blender and install the other ZIP. Verify the edition label in the sidebar. The created objects use ordinary Blender data.
 
-Core provides all three native workspaces. Extended adds five desktop actions under **Object → WorkSpatial Integrations**. To enable them, open **3D View → Sidebar → BVR WorkSpatial → Integration Manager**, clear **Core only** and check the desired tools. These choices are temporary. To pause every adapter, check **Core only**. You can still use native preparation and review.
+Core provides all three native workspaces. Extended adds five desktop actions under **Object → Blender VR WorkSpace Integrations**. To enable them, open **3D View → Sidebar → Blender VR WorkSpace → Integration Manager**, clear **Core only** and check the desired tools. These choices are temporary. To pause every adapter, check **Core only**. You can still use native preparation and review.
 
 ## Try Extended
 
@@ -99,7 +99,7 @@ scene for the first human trial. Comfort, speed/scale and all runtime/controller
 bindings still require physical qualification.
 
 These controls use Blender's existing XR navigation transform model and public
-controller component paths, adapted into BVR's single coordinator. They do not
+controller component paths, adapted into the shared XR coordinator. They do not
 launch a second VR Scene Inspection or Tracking Toolkit action set. Both hand
 menus retain all semantic commands; either-hand usability remains a physical
 acceptance item.

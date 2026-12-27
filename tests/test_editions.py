@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 from zipfile import ZipFile
 
@@ -75,6 +76,10 @@ class Editions(unittest.TestCase):
                 with ZipFile(file) as z:
                     manifest = json.loads(z.read("SOURCE-MANIFEST.json"))
                     self.assertEqual(manifest["edition"],edition)
+                    metadata = tomllib.loads(z.read("blender_manifest.toml").decode())
+                    self.assertEqual(metadata["id"], "bvr_workspatial")
+                    self.assertEqual(metadata["name"], "Blender VR WorkSpace " + edition)
+                    self.assertIn(b"Blender VR WorkSpace", z.read("README.md"))
                     self.assertFalse(manifest["hardware_qualified"])
                     self.assertNotIn(b"repository-only",z.read("README.md"))
                     self.assertNotIn("docs/execution/STATE.json",z.namelist())

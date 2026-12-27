@@ -1,4 +1,4 @@
-# BVR WorkSpatial compatibility
+# Blender VR WorkSpace compatibility
 
 ## Core and Extended v0.3.0 Alpha
 

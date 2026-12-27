@@ -1,8 +1,8 @@
-"""BVR WorkSpatial: Blender-owned spatial staging and performance capture."""
+"""Blender VR WorkSpace: Blender-owned spatial staging and performance capture."""
 bl_info = {
-    "name": "BVR WorkSpatial", "author": "BVR WorkSpatial contributors",
+    "name": "Blender VR WorkSpace", "author": "Blender VR WorkSpace contributors",
     "version": (0, 3, 0), "blender": (5, 2, 0),
-    "location": "3D View > Sidebar > BVR WorkSpatial",
+    "location": "3D View > Sidebar > Blender VR WorkSpace",
     "description": "Spatial staging, camera takes, puppetry and live tracker rig capture",
     "category": "3D View",
 }

@@ -1,9 +1,9 @@
 schema_version = "1.0.0"
 id = "bvr_workspatial"
 version = "0.3.0"
-name = "BVR WorkSpatial Extended"
+name = "Blender VR WorkSpace Extended"
 tagline = "Shape props, draw cues and record performances in VR"
-maintainer = "BVR WorkSpatial contributors"
+maintainer = "Blender VR WorkSpace contributors"
 type = "add-on"
 tags = ["3D View", "Animation"]
 blender_version_min = "5.2.0"

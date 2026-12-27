@@ -1,2 +1,2 @@
-d2593e67194e26430290f455a541aadfe7760d56a20654336bcf6f295354d6ab  BVR-WorkSpatial-Core-v0.3.0.zip
-2faeb4d84aa57261395698d69c5ff6fe69c561c17a5500315e5ff6d17447e5b3  BVR-WorkSpatial-Extended-v0.3.0.zip
+1d2ae856089cac96943208e7eea976bba9d600009f66e3c815e51b8f62a3a0ea  Blender-VR-WorkSpace-Core-v0.3.0.zip
+df834fa4ff68ae2b241d04f17c607882b48121a0d5aa9013677f36b31bfde22e  Blender-VR-WorkSpace-Extended-v0.3.0.zip
