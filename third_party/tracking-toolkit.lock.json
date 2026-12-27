@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "upstream_url": "https://github.com/varrett-llc/tracking-toolkit",
+  "pinned_commit": "b100501952295e19277341b1bd59977df0b68d2d",
+  "status": "AUDITED_REFERENCE_ONLY_NOT_A_RUNTIME_DEPENDENCY",
+  "source_hashes": {
+    "blender_manifest.toml": "3724162fd5a61147ffc078fcbe62ff786c74889c0534f6bf273b7579e182ce2a",
+    "tracking_toolkit/protocol.py": "ef9b17d5d02b2fd6436f01b8f3114b589cd7e40981fc3153887f856da9dc2517",
+    "LICENSE": "dfdcd3fbcd28de7deec099a41fb10918c81b42b0ea864be56d0da58b8773e416"
+  },
+  "license": "GPL-3.0-or-later",
+  "imported_paths": [],
+  "adapted_paths": [],
+  "modification_notes": "No upstream operational code copied or installed. Candidate bindings/profile/API patterns audited. Native adaptation remains contingent on Phase1 evidence. Branding/assets not reused."
+}

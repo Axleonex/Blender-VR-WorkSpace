@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "edition": "Extended",
+  "vendor_sha256": "bf2f3fb5d58eeb2d4c281346687caf3af5ea436b278ce74f0af2becb295c1899",
+  "bundled": [
+    {
+      "url": "https://github.com/blender/blender-addons/blob/v4.1.0/mesh_looptools.py",
+      "blob_sha1": "4ae7cbd671359618194663d606c69752e1918d84",
+      "license": "GPL-2.0-or-later",
+      "functions": [
+        "flatten_project",
+        "circle_3d_to_2d",
+        "circle_calculate_min_fit",
+        "circle_project_regular"
+      ]
+    },
+    {
+      "url": "https://github.com/blender/blender-addons/blob/v4.1.0/curve_simplify.py",
+      "blob_sha1": "386fc57bdc3ff39b80f3b6e4f8e434858ebb1fc2",
+      "license": "GPL-2.0-or-later",
+      "functions": [
+        "altitude",
+        "iterate",
+        "simplify_RDP"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "name": "io_anim_bvh",
+      "version": "1.0.1",
+      "build": "d13f752e3b9c",
+      "import_bvh_sha256": "5f45d7e7c8a7d8f37ffeedca913e5146ddf9683d445d05317d323b40faf8a5eb",
+      "license": "GPL-2.0-or-later",
+      "use": "Blender-provided operator only"
+    },
+    {
+      "name": "tracking_toolkit",
+      "url": "https://github.com/varrett-llc/tracking-toolkit/blob/1f41c2fa8a46145d2a1b5e9a245a985f7c15c8aa/tracking_toolkit/tracking.py",
+      "commit": "1f41c2fa8a46145d2a1b5e9a245a985f7c15c8aa",
+      "version": "3.0.0",
+      "license": "GPL-3.0-or-later",
+      "use": "recorded object transforms only"
+    },
+    {
+      "name": "SlimeVR Server",
+      "url": "https://github.com/SlimeVR/SlimeVR-Server/tree/83941fd38e91cc91ca6b360deab5c2ae986dd1b6",
+      "use": "user-exported BVH only, no server connection"
+    }
+  ]
+}
